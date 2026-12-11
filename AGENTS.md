@@ -17,6 +17,12 @@
   checks. Report checks not run, blocked or failed honestly; never claim an older
   green run verifies a new commit. Honor required merge/release checks and existing
   hooks; do not change workflow triggers or bypass checks to avoid CI.
+- Before tagging a release, check CI for every commit pushed for the release
+  and for the exact commit to tag. Fix each failure at its cause without
+  weakening checks, push the fix and tag only a commit whose complete CI run
+  passed. After pushing the tag, confirm its own CI run passes. If a run fails
+  before the release is published, fix it and move the unpublished tag to the
+  fixed commit. Report each failed run with its cause and fixing commit.
 
 ## Git workflow
 
